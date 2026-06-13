@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Product } from "../types/interface/product.interface";
 import ProductItem from "../components/ProductItem";
 
+// console.log("Products module loaded");
 const Products = () => {
   const [isError, setIsError] = useState("");
   const [isTimer, setIsTimer] = useState(false);

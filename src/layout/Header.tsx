@@ -27,7 +27,7 @@ const Header = () => {
               </span>
             )}
           </NavLink>
-          <NavLink to="/Products">
+          <NavLink to="/products">
             {({ isActive }) => (
               <span className={isActive ? "text-red-600" : "text-green-600"}>
                 Products

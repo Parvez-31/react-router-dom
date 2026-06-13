@@ -17,7 +17,9 @@ const ProductItem = ({ item }: ProductItemProps) => {
             />
           ))}
           <button
-            onClick={() => navigate(`/products/${item.id}`)}
+            onClick={() => navigate(`/products/${item.id}`,{
+              state: item
+            })}
             className="border border-amber-900 cursor-pointer"
           >
             view

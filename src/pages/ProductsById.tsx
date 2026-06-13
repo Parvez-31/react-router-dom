@@ -1,51 +1,52 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import type { Product } from "../types/interface/product.interface";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const ProductsById = () => {
-  const [isError, setIsError] = useState("");
-  const [isTimer, setIsTimer] = useState(false);
-  const [isData, setIsData] = useState<Product | null>(null);
-    console.log(isData);
+  // const [isError, setIsError] = useState("");
+  // const [isTimer, setIsTimer] = useState(false);
+  // const [isData, setIsData] = useState<Product | null>(null);
+  // console.log(isData);
+
+  const location = useLocation();
+  console.log("Product location--: ", location);
 
   const navigate = useNavigate();
-  const { id } = useParams();
+  // const { id } = useParams();
   //   console.log(id);
-  useEffect(() => {
-    const fetchData = async () => {
-      setIsTimer(true);
-      try {
-        const response = await fetch(`https://dummyjson.com/products/${id}`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch");
-        }
-        const data: Product = await response.json();
-        // console.log(data);
-        setIsData(data);
-      } catch (error: any) {
-        //  console.log("Error:", error);
-        setIsError(error.message);
-      } finally {
-        setIsTimer(false);
-      }
-    };
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     setIsTimer(true);
+  //     try {
+  //       const response = await fetch(`https://dummyjson.com/products/${id}`);
+  //       if (!response.ok) {
+  //         throw new Error("Failed to fetch");
+  //       }
+  //       const data: Product = await response.json();
+  //       // console.log(data);
+  //       setIsData(data);
+  //     } catch (error: any) {
+  //       //  console.log("Error:", error);
+  //       setIsError(error.message);
+  //     } finally {
+  //       setIsTimer(false);
+  //     }
+  //   };
 
-    if (id) {
-      fetchData();
-    }
-  }, [id]);
+  //   if (id) {
+  //     fetchData();
+  //   }
+  // }, [id]);
   return (
     <>
       <div className="">
-        {isError && <p>Error: {isError}</p>}
-        {isTimer && <p>Loading...</p>}
-
         <button
-          onClick={() => navigate(`/products`)}
+          onClick={() => navigate(-1)}
           className="border border-black cursor-pointer"
         >
           Back to Products
         </button>
+        {location?.state?.images.map((img: string, i: number) => (
+          <img src={img} alt="product-image" key={i} />
+        ))}
       </div>
     </>
   );
